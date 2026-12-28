@@ -1,0 +1,5 @@
+PowerCode is a native window for OpenCode, the open-source coding agent. It shows your sessions, the conversation with streamed replies and the tools the agent runs, and asks you before the agent does something it needs permission for.
+
+It runs OpenCode's own server and talks to it the way OpenCode's own clients do. On Renku OS x86_64 the package includes that server, running on Node.js 24. On Renku OS arm64, which has no Node.js, PowerCode connects to an OpenCode server on another computer. On VitruvianOS and Linux it starts the opencode command you installed from opencode.ai.
+
+Not affiliated with or endorsed by the OpenCode project.
