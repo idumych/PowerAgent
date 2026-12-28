@@ -133,55 +133,60 @@ def grow(points, by):
 
 
 def build():
-    """PowerAgent: a person in a black suit, white shirt, tie and dark sunglasses,
-    drawn like a classic BeOS icon (dark outlines, gradients)."""
+    """PowerAgent: one blocky person in the classic BeOS people style (isometric
+    body with a lit front, dark side and light shoulders, a split between the
+    legs, a grey ball for a head, heavy black outlines), dressed as an agent:
+    black suit, white shirt, tie, dark sunglasses."""
     styles = [
-        solid(16, 16, 20),                                  # 0 outline
-        vertical_gradient((70, 72, 80, 255),
-                          (14, 14, 18, 255), 38, 62),       # 1 suit
-        solid(250, 250, 250),                               # 2 shirt
-        solid(30, 30, 36),                                  # 3 tie, lapel shade
-        vertical_gradient((255, 222, 190, 255),
-                          (214, 160, 120, 255), 10, 40),    # 4 skin
-        solid(40, 30, 24),                                  # 5 hair
-        solid(8, 8, 10),                                    # 6 glasses
-        solid(150, 170, 200, 200),                          # 7 lens shine
-        solid(120, 80, 60),                                 # 8 mouth
-        solid(60, 60, 66),                                  # 9 earpiece wire
+        solid(10, 10, 12),                                  # 0 outline
+        vertical_gradient((66, 68, 78, 255),
+                          (20, 20, 24, 255), 26, 60),       # 1 suit front
+        solid(14, 14, 17),                                  # 2 suit side
+        solid(150, 152, 162),                               # 3 shoulders (lit top)
+        solid(250, 250, 250),                               # 4 shirt
+        solid(150, 20, 24),                                 # 5 tie
+        vertical_gradient((240, 240, 240, 255),
+                          (120, 120, 124, 255), 4, 24),     # 6 head
+        solid(255, 255, 255, 220),                          # 7 head shine
+        solid(6, 6, 8),                                     # 8 glasses
+        solid(140, 160, 190, 210),                          # 9 lens shine
     ]
-    suit = [(8, 61), (11, 46), (19, 40.5), (45, 40.5), (53, 46), (56, 61)]
-    shirt = [(25.5, 40.5), (38.5, 40.5), (32, 56)]
-    tie = [(30.6, 42), (33.4, 42), (34.6, 52.5), (32, 56), (29.4, 52.5)]
-    left_lapel = [(19, 40.5), (25.5, 40.5), (32, 56), (24, 47)]
-    right_lapel = [(64 - x, y) for x, y in reversed(left_lapel)]
-    neck = [(27, 32), (37, 32), (37.5, 41.5), (26.5, 41.5)]
-    head = ellipse(32, 23, 10.5, 12.5)
-    hair = ellipse(32, 22.5, 11, 12.5, 16, 180, 360) + [(43, 18), (21, 18)]
-    ear_l = ellipse(21.4, 24.5, 2.2, 3.2, 12)
-    ear_r = ellipse(42.6, 24.5, 2.2, 3.2, 12)
-    lens_l = rounded_rect(22.2, 20.5, 30.6, 26.2, 1.6)
-    lens_r = rounded_rect(33.4, 20.5, 41.8, 26.2, 1.6)
-    bridge = rect(30, 21.4, 34, 22.8)
-    shine_l = [(23.5, 21.8), (26.5, 21.8), (24.2, 24.6)]
-    shine_r = [(34.7, 21.8), (37.7, 21.8), (35.4, 24.6)]
-    mouth = rect(28.8, 30.2, 35.2, 31.1)
-    wire = [(43.4, 27), (44.4, 27), (42.2, 41), (41.2, 41)]
+    # The body is two boxes seen from the front left: arms and torso, then legs.
+    upper_front = [(13, 24), (31, 28), (31, 44), (13, 40)]
+    upper_top = [(13, 24), (21, 20), (39, 24), (31, 28)]
+    upper_side = [(31, 28), (39, 24), (39, 40), (31, 44)]
+    upper_hull = [(13, 24), (21, 20), (39, 24), (39, 40), (31, 44), (13, 40)]
+    legs_front = [(15, 40), (29, 43.1), (29, 61), (15, 57.9)]
+    legs_side = [(29, 43.1), (37, 39.1), (37, 57), (29, 61)]
+    legs_hull = [(15, 40), (37, 39.1), (37, 57), (29, 61), (15, 57.9)]
+    slit = [(21.4, 46), (22.8, 46.3), (22.8, 59.6), (21.4, 59.3)]
+    shirt = [(17.5, 25), (26.5, 27), (22, 37)]
+    tie = [(20.9, 26.4), (23.1, 26.9), (23.4, 33.5), (22.1, 36), (20.8, 33.2)]
+    head = ellipse(24, 13, 9.2, 9.2)
+    shine = ellipse(20, 8.8, 2.8, 2, 14)
+    lens_l = [(15.4, 11), (22, 12.4), (21.6, 16.4), (16.4, 15.5)]
+    lens_r = [(24, 12.8), (30, 14.1), (29.3, 17.8), (24.2, 16.9)]
+    bridge = [(21.8, 12.9), (24.2, 13.4), (24.2, 14.6), (21.8, 14.1)]
+    temple = [(29.8, 14), (33, 14.6), (32.9, 15.8), (29.6, 15.3)]
+    lens_shine_l = [(16.8, 12.2), (19.4, 12.8), (17.3, 14.5)]
+    lens_shine_r = [(25.2, 13.9), (27.6, 14.4), (25.6, 16)]
+
+    def centred(points):
+        return [(x + 7, y) for x, y in points]
 
     shapes = [
-        (0, grow(suit, 1.2)), (1, suit),
-        (3, left_lapel), (3, right_lapel),
-        (0, grow(shirt, 0.8)), (2, shirt),
-        (3, tie),
-        (0, grow(neck, 1.0)), (4, neck),
-        (0, grow(ear_l, 1.0)), (4, ear_l),
-        (0, grow(ear_r, 1.0)), (4, ear_r),
-        (0, grow(head, 1.2)), (4, head),
-        (5, hair),
-        (6, lens_l), (6, lens_r), (6, bridge),
-        (7, shine_l), (7, shine_r),
-        (8, mouth),
-        (9, wire),
+        (0, grow(legs_hull, 1.6)),
+        (2, grow(legs_side, -0.5)), (1, grow(legs_front, -0.5)),
+        (0, slit),
+        (0, grow(upper_hull, 1.6)),
+        (2, grow(upper_side, -0.5)), (3, grow(upper_top, -0.5)),
+        (1, grow(upper_front, -0.5)),
+        (4, shirt), (5, tie),
+        (0, grow(head, 1.6)), (6, head), (7, shine),
+        (8, lens_l), (8, lens_r), (8, bridge), (8, temple),
+        (9, lens_shine_l), (9, lens_shine_r),
     ]
+    shapes = [(style, centred(points)) for style, points in shapes]
     return styles, shapes
 
 
