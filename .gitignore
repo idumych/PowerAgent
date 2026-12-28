@@ -1,0 +1,12 @@
+/PowerCode
+obj/
+dist/
+*.deb
+*.hpkg
+*.AppImage
+.cosmoe/
+.haiku-headers
+.haiku-headers/
+.vos-sdk/
+docs/screenshots/dev-*
+__pycache__/

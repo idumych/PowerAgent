@@ -1,0 +1,31 @@
+diff --git a/packages/core/src/persistent-pty/binary.node.ts b/packages/core/src/persistent-pty/binary.node.ts
+index ef758ad2..08b43f00 100644
+--- a/packages/core/src/persistent-pty/binary.node.ts
++++ b/packages/core/src/persistent-pty/binary.node.ts
+@@ -1,4 +1,5 @@
+-export const available = true
++// opencode-pty ships binaries for Linux and macOS only.
++export const available = process.platform === "linux" || process.platform === "darwin"
+ 
+ export async function resolveBinary() {
+   return process.env.OPENCODE_PTY_BIN || "opencode-pty"
+diff --git a/packages/core/src/pty/pty.node.ts b/packages/core/src/pty/pty.node.ts
+index 9545edf2..ab17a007 100644
+--- a/packages/core/src/pty/pty.node.ts
++++ b/packages/core/src/pty/pty.node.ts
+@@ -5,11 +5,11 @@ import type { Opts, Proc } from "./pty.js"
+ 
+ export type { Disp, Exit, Opts, Proc } from "./pty.js"
+ 
+-const pty = createRequire(import.meta.url)(process.env.OPENCODE_NODE_PTY_PATH ?? "@lydell/node-pty") as {
+-  spawn: typeof spawn
+-}
+-
+ function spawnPty(file: string, args: string[], opts: Opts): Proc {
++  // Load the native PTY only when a terminal is requested: there is none for Haiku or Renku.
++  const pty = createRequire(import.meta.url)(process.env.OPENCODE_NODE_PTY_PATH ?? "@lydell/node-pty") as {
++    spawn: typeof spawn
++  }
+   const proc = pty.spawn(file, args, process.platform === "win32" && isSea() ? { ...opts, useConptyDll: true } : opts)
+   return {
+     pid: proc.pid,

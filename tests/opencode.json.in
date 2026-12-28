@@ -1,0 +1,13 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "fake/fake-1",
+  "providers": {
+    "fake": {
+      "name": "Fake",
+      "env": ["FAKE_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": { "baseURL": "http://127.0.0.1:@PORT@/v1" },
+      "models": { "fake-1": { "name": "Fake model" } }
+    }
+  }
+}
