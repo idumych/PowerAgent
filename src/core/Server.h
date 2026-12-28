@@ -1,12 +1,12 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 //
-// Runs OpenCode's server (`opencode serve`) for PowerCode: on a free local
+// Runs OpenCode's server (`opencode serve`) for PowerAgent: on a free local
 // port, with a fresh password, in its own process group so that quitting
 // stops it and every program it started.
 
-#ifndef POWERCODE_SERVER_H
-#define POWERCODE_SERVER_H
+#ifndef POWERAGENT_SERVER_H
+#define POWERAGENT_SERVER_H
 
 #include <string>
 #include <sys/types.h>
@@ -38,4 +38,4 @@ private:
 
 }  // namespace pc
 
-#endif  // POWERCODE_SERVER_H
+#endif  // POWERAGENT_SERVER_H

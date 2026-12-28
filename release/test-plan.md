@@ -1,6 +1,6 @@
-# Test plan: PowerCode
+# Test plan: PowerAgent
 
-PowerCode is a network client: it drives OpenCode's server, which calls a model. The
+PowerAgent is a network client: it drives OpenCode's server, which calls a model. The
 fixture is a fake OpenAI-compatible model on the host, so the real OpenCode server (the
 bundled one on Renku x86_64, the user's `opencode` elsewhere) does the work end to end.
 
@@ -15,7 +15,7 @@ bundled one on Renku x86_64, the user's `opencode` elsewhere) does the work end 
   `10.0.2.2`; Xvfb: `127.0.0.1`), plus
   `"permissions":[{"action":"shell","resource":"*","effect":"ask"}]` so the permission
   alert shows. It goes in OpenCode's config folder: Renku `~/config/settings/opencode/`,
-  V\OS and Linux `~/.config/opencode/`. Set `FAKE_API_KEY=test` in the environment PowerCode
+  V\OS and Linux `~/.config/opencode/`. Set `FAKE_API_KEY=test` in the environment PowerAgent
   is started from.
 - **Renku arm64** has no OpenCode server: run one on the host
   (`OPENCODE_SERVER_PASSWORD=<pw> opencode serve --hostname 127.0.0.1 --port 14097` with the
@@ -25,13 +25,13 @@ bundled one on Renku x86_64, the user's `opencode` elsewhere) does the work end 
 
 ## Fresh state
 
-Delete before launch: Renku `~/config/settings/PowerCode`, `~/config/non-packaged/data/opencode`;
-V\OS `~/config/settings/PowerCode`, `~/.local/share/opencode`; Linux
-`~/.config/cosmoe/PowerCode`, `~/.local/share/opencode`.
+Delete before launch: Renku `~/config/settings/PowerAgent`, `~/config/non-packaged/data/opencode`;
+V\OS `~/config/settings/PowerAgent`, `~/.local/share/opencode`; Linux
+`~/.config/cosmoe/PowerAgent`, `~/.local/share/opencode`.
 
 ## Feature checks
 
-**Renku arm64 first connects to the host's server** (it can't start one): PowerCode >
+**Renku arm64 first connects to the host's server** (it can't start one): PowerAgent >
 Settings…; choose "Connect to an OpenCode server"; Address `10.0.2.2:14097`, Password the
 server's; Save; wait for "Ready". Then the same two checks.
 

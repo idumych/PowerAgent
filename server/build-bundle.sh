@@ -42,7 +42,7 @@ cd "$SRC"
 git checkout -q -- .
 for p in "$ROOT"/server/patches/*.patch; do git apply "$p"; done
 
-# 3. Build: the bundle only, without the web interface (PowerCode is the interface)
+# 3. Build: the bundle only, without the web interface (PowerAgent is the interface)
 bun install --frozen-lockfile --ignore-scripts
 cd packages/cli
 OPENCODE_VERSION=$OPENCODE_VERSION bun script/build-node.ts --bundle-only --skip-install --skip-web-ui

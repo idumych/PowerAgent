@@ -1,11 +1,11 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 //
-// PowerCode's own settings (the window, the last folder, the server), in
-// B_USER_SETTINGS_DIRECTORY/PowerCode. OpenCode keeps its own settings.
+// PowerAgent's own settings (the window, the last folder, the server), in
+// B_USER_SETTINGS_DIRECTORY/PowerAgent. OpenCode keeps its own settings.
 
-#ifndef POWERCODE_SETTINGS_H
-#define POWERCODE_SETTINGS_H
+#ifndef POWERAGENT_SETTINGS_H
+#define POWERAGENT_SETTINGS_H
 
 #include <string>
 
@@ -24,4 +24,4 @@ struct Settings {
     void Save() const;
 };
 
-#endif  // POWERCODE_SETTINGS_H
+#endif  // POWERAGENT_SETTINGS_H

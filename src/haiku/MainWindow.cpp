@@ -1,4 +1,4 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 
 #include "MainWindow.h"
@@ -61,7 +61,7 @@ std::string Get(BMessage* message, const char* name, int32 index = 0)
 
 MainWindow::MainWindow(BRect frame, const std::string& folder)
     :
-    BWindow(frame, "PowerCode", B_TITLED_WINDOW, B_AUTO_UPDATE_SIZE_LIMITS),
+    BWindow(frame, "PowerAgent", B_TITLED_WINDOW, B_AUTO_UPDATE_SIZE_LIMITS),
     fFolderPanel(nullptr),
     fReady(false),
     fRemote(false),
@@ -69,8 +69,8 @@ MainWindow::MainWindow(BRect frame, const std::string& folder)
     fFolder(folder)
 {
     BMenuBar* menuBar = new BMenuBar("menu");
-    BMenu* app = new BMenu("PowerCode");
-    app->AddItem(new BMenuItem("About PowerCode", new BMessage(B_ABOUT_REQUESTED)));
+    BMenu* app = new BMenu("PowerAgent");
+    app->AddItem(new BMenuItem("About PowerAgent", new BMessage(B_ABOUT_REQUESTED)));
     app->AddSeparatorItem();
     app->AddItem(new BMenuItem("Settings…", new BMessage(kOpenSettings), ','));
     app->AddSeparatorItem();
@@ -323,7 +323,7 @@ void MainWindow::_ServerStatus(BMessage* message)
     size_t newline = text.find('\n');
     fStatusView->SetText(text.substr(0, newline).c_str());
     if (message->GetBool("failed", false)) {
-        BAlert* alert = new BAlert("PowerCode", text.c_str(), "OK", nullptr, nullptr,
+        BAlert* alert = new BAlert("PowerAgent", text.c_str(), "OK", nullptr, nullptr,
             B_WIDTH_AS_USUAL, B_STOP_ALERT);
         alert->Go(nullptr);
     }
@@ -577,7 +577,7 @@ void MainWindow::MessageReceived(BMessage* message)
             if (fFolderPanel == nullptr) {
                 fFolderPanel = new BFilePanel(B_OPEN_PANEL, new BMessenger(this), nullptr,
                     B_DIRECTORY_NODE, false, new BMessage(kFolderChosen));
-                fFolderPanel->Window()->SetTitle("PowerCode: Choose a folder");
+                fFolderPanel->Window()->SetTitle("PowerAgent: Choose a folder");
                 fFolderPanel->SetButtonLabel(B_DEFAULT_BUTTON, "Choose");
             }
             fFolderPanel->Show();

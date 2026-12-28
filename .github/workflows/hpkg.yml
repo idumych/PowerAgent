@@ -69,7 +69,7 @@ jobs:
           sh tools/haiku-cross/make-sysroot.sh ${{ matrix.arch }} "$WORK"
           du -sh "$WORK"/generated/cross-tools-* "$WORK"/generated/objects "$WORK"/packages
 
-      # PowerCode: the x86_64 package carries OpenCode's server (not in the skill's template)
+      # PowerAgent: the x86_64 package carries OpenCode's server (not in the skill's template)
       - name: OpenCode's server bundle
         if: matrix.arch == 'x86_64'
         run: sh server/build-bundle.sh

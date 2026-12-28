@@ -1,10 +1,10 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 //
 // A small JSON value: enough to read and write OpenCode's API.
 
-#ifndef POWERCODE_JSON_H
-#define POWERCODE_JSON_H
+#ifndef POWERAGENT_JSON_H
+#define POWERAGENT_JSON_H
 
 #include <map>
 #include <memory>
@@ -62,4 +62,4 @@ private:
 
 }  // namespace pc
 
-#endif  // POWERCODE_JSON_H
+#endif  // POWERAGENT_JSON_H

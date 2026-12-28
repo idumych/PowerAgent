@@ -1,9 +1,9 @@
-# PowerCode — builds on Haiku, VitruvianOS (V\OS, a BeOS-like OS based on Linux) and Linux
+# PowerAgent — builds on Haiku, VitruvianOS (V\OS, a BeOS-like OS based on Linux) and Linux
 # with Cosmoe
 # from the same sources. Generic beos-app-platforms template: fill in SRCS, the extra
 # LIBS, and the test target; keep the platform branches as they are.
 #
-#   make          -> ./PowerCode
+#   make          -> ./PowerAgent
 #   make test     -> host-side unit tests (any OS, no BeAPI needed)
 #   make install  -> copies the app to your apps folder
 #
@@ -15,8 +15,8 @@
 #   - HAIKU_CROSS=1 (with tools/haiku-arm64's env.sh sourced) cross-compiles for
 #     Haiku arm64.
 
-NAME     := PowerCode
-RDEF     := PowerCode.rdef
+NAME     := PowerAgent
+RDEF     := PowerAgent.rdef
 CXX      ?= g++
 CXXFLAGS ?= -O2 -g
 override CXXFLAGS += -std=c++17 -Wall -Wno-multichar
@@ -25,7 +25,7 @@ COSMOE_ROOT ?= /usr
 
 # All .cpp files, with their directories. Header dirs go in INCLUDES.
 CORE     := src/core/Api.cpp src/core/Http.cpp src/core/Json.cpp src/core/Server.cpp
-SRCS     := $(CORE) src/haiku/Backend.cpp src/haiku/MainWindow.cpp src/haiku/PowerCodeApp.cpp \
+SRCS     := $(CORE) src/haiku/Backend.cpp src/haiku/MainWindow.cpp src/haiku/PowerAgentApp.cpp \
             src/haiku/Settings.cpp src/haiku/SettingsWindow.cpp
 INCLUDES := src/core src/haiku
 # Libraries beyond the BeAPI (same on every platform), e.g. -lsqlite3 -lcrypto.

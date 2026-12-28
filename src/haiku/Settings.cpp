@@ -1,4 +1,4 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 
 #include "Settings.h"
@@ -14,7 +14,7 @@ std::string Settings::Directory()
     BPath path;
     if (find_directory(B_USER_SETTINGS_DIRECTORY, &path, true) != B_OK)
         path.SetTo("/tmp");
-    path.Append("PowerCode");
+    path.Append("PowerAgent");
     create_directory(path.Path(), 0700);
     return path.Path();
 }

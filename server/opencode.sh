@@ -2,7 +2,7 @@
 # OpenCode's command for Renku OS: runs the server bundle on Node 24.
 # Its files go in Renku's own folders unless the XDG variables say otherwise.
 here=$(dirname "$(readlink -f "$0")")
-lib=${POWERCODE_OPENCODE_DIR:-$here/../lib/opencode}
+lib=${POWERAGENT_OPENCODE_DIR:-$here/../lib/opencode}
 [ -f "$lib/opencode.mjs" ] || lib=$here
 cfg=$HOME/config
 export XDG_CONFIG_HOME="${XDG_CONFIG_HOME:-$cfg/settings}"

@@ -1,8 +1,8 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 
-#ifndef POWERCODE_MAINWINDOW_H
-#define POWERCODE_MAINWINDOW_H
+#ifndef POWERAGENT_MAINWINDOW_H
+#define POWERAGENT_MAINWINDOW_H
 
 #include <set>
 #include <string>
@@ -71,4 +71,4 @@ private:
     std::set<std::string> fAsked; // permission requests already shown
 };
 
-#endif  // POWERCODE_MAINWINDOW_H
+#endif  // POWERAGENT_MAINWINDOW_H

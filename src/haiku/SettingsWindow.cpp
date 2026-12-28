@@ -1,4 +1,4 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 
 #include "SettingsWindow.h"
@@ -20,7 +20,7 @@ const uint32 kSave = 'save';
 SettingsWindow::SettingsWindow(BWindow* parent, bool remote, const char* address,
     const char* password)
     :
-    BWindow(BRect(0, 0, 100, 100), "PowerCode settings", B_FLOATING_WINDOW_LOOK,
+    BWindow(BRect(0, 0, 100, 100), "PowerAgent settings", B_FLOATING_WINDOW_LOOK,
         B_MODAL_SUBSET_WINDOW_FEEL,
         B_NOT_RESIZABLE | B_NOT_ZOOMABLE | B_AUTO_UPDATE_SIZE_LIMITS | B_CLOSE_ON_ESCAPE)
 {

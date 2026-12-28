@@ -1,14 +1,14 @@
-# PowerCode
+# PowerAgent
 
 **A native window for [OpenCode](https://opencode.ai), the open-source coding agent**, on
 [Renku OS](https://github.com/RenkuOS/Source) (a fork of Haiku), on
 [VitruvianOS](https://v-os.dev) (V\OS), a BeOS-like OS based on Linux, and on Linux
 through [Hokku](https://github.com/idumych/hokku).
 
-PowerCode is written in C++ against the BeAPI. It runs OpenCode's own server and talks to it
+PowerAgent is written in C++ against the BeAPI. It runs OpenCode's own server and talks to it
 the way OpenCode's own clients do: you pick a folder, write what you want done, and watch
 the agent's reply stream in, with every command and file it touches. When the agent needs
-permission, PowerCode asks you in an alert.
+permission, PowerAgent asks you in an alert.
 
 > **Not released yet.** The first release will have packages for Renku OS (x86_64, arm64),
 > VitruvianOS (amd64, arm64) and Linux (x86_64, aarch64). [Status](#status) says what works.
@@ -16,7 +16,7 @@ permission, PowerCode asks you in an alert.
 ## Where it comes from
 
 OpenCode ([anomalyco/opencode](https://github.com/anomalyco/opencode), MIT) is a coding agent
-with a terminal, desktop and web interface, and a server they all talk to. PowerCode is a
+with a terminal, desktop and web interface, and a server they all talk to. PowerAgent is a
 fourth interface, a native one, written from scratch against that server's HTTP API.
 
 On Renku OS x86_64 the package also includes **OpenCode's server**: upstream's release,
@@ -24,7 +24,7 @@ rebuilt from source as a Node.js bundle (upstream's own binaries need Bun, which
 doesn't have), with one small patch, and run on Renku's Node.js 24. The script and patch are
 in [`server/`](server).
 
-PowerCode is **not affiliated with or endorsed by the OpenCode project**. It follows the
+PowerAgent is **not affiliated with or endorsed by the OpenCode project**. It follows the
 [Haiku Human Interface Guidelines](https://www.haiku-os.org/community/getting-involved/designing/).
 
 ## Features
@@ -38,7 +38,7 @@ PowerCode is **not affiliated with or endorsed by the OpenCode project**. It fol
 - **Stop:** interrupts the agent.
 - **A server elsewhere:** Settings… can connect to an OpenCode server on another computer
   instead of starting one (needed on Renku arm64, which has no Node.js).
-- PowerCode uses OpenCode's own settings (models, providers, keys, permissions): set them up
+- PowerAgent uses OpenCode's own settings (models, providers, keys, permissions): set them up
   as OpenCode's documentation says, in `~/config/settings/opencode/opencode.json` on Renku.
 
 ## Status
@@ -57,7 +57,7 @@ PowerCode is **not affiliated with or endorsed by the OpenCode project**. It fol
   (`posix_madvise(MADV_FREE)` was refused).
 - No terminal panes and no file watching on Renku: OpenCode's native modules for them are
   Linux binaries.
-- Renku arm64 can't run OpenCode's server: PowerCode connects to one on another computer.
+- Renku arm64 can't run OpenCode's server: PowerAgent connects to one on another computer.
 - No model picker yet: OpenCode's config chooses the model.
 
 ## Platforms
@@ -71,12 +71,12 @@ PowerCode is **not affiliated with or endorsed by the OpenCode project**. It fol
 
 ## Using it
 
-- Start PowerCode from the Deskbar (Applications). It starts OpenCode's server, which takes
+- Start PowerAgent from the Deskbar (Applications). It starts OpenCode's server, which takes
   some seconds; the status line says "Ready" when it's up.
 - Write in the field at the bottom and press Enter (Shift+Enter starts a new line).
 - On another computer's server: run
   `OPENCODE_SERVER_PASSWORD=<password> opencode serve --hostname 0.0.0.0 --port 4096` there,
-  then PowerCode > Settings… > "Connect to an OpenCode server".
+  then PowerAgent > Settings… > "Connect to an OpenCode server".
 
 | Keys | Action |
 |---|---|
@@ -84,7 +84,7 @@ PowerCode is **not affiliated with or endorsed by the OpenCode project**. It fol
 | Alt+N | New session |
 | Alt+O | Choose the folder for new sessions |
 | Alt+, | Settings |
-| Alt+Q | Quit (stops the server PowerCode started) |
+| Alt+Q | Quit (stops the server PowerAgent started) |
 
 ## Building
 
@@ -92,7 +92,7 @@ On Renku OS:
 
     pkgman install haiku_devel nodejs24 ripgrep
     make && make test
-    ./PowerCode        # needs an `opencode` command: see server/
+    ./PowerAgent        # needs an `opencode` command: see server/
 
 The `.hpkg` packages are cross-built on Linux (`.github/workflows/hpkg.yml`):
 
@@ -114,5 +114,5 @@ The `.hpkg` packages are cross-built on Linux (`.github/workflows/hpkg.yml`):
 
 ## Licence
 
-PowerCode is under the MIT licence ([LICENSE](LICENSE)). OpenCode, which the Renku x86_64
+PowerAgent is under the MIT licence ([LICENSE](LICENSE)). OpenCode, which the Renku x86_64
 package includes, is under the MIT licence too (`/boot/system/lib/opencode/LICENSE`).

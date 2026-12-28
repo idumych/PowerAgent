@@ -1,11 +1,11 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 //
-// OpenCode's v2 server API, as PowerCode uses it: parsing its answers and
+// OpenCode's v2 server API, as PowerAgent uses it: parsing its answers and
 // events into plain structs, and building request bodies. No I/O here.
 
-#ifndef POWERCODE_API_H
-#define POWERCODE_API_H
+#ifndef POWERAGENT_API_H
+#define POWERAGENT_API_H
 
 #include <string>
 #include <vector>
@@ -82,4 +82,4 @@ std::string PermissionReplyBody(const std::string& decision);
 
 }  // namespace pc
 
-#endif  // POWERCODE_API_H
+#endif  // POWERAGENT_API_H

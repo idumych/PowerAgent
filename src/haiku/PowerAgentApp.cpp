@@ -1,7 +1,7 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 //
-// PowerCode: a native window for OpenCode, the open-source coding agent.
+// PowerAgent: a native window for OpenCode, the open-source coding agent.
 
 #include <Alert.h>
 #include <Application.h>
@@ -13,10 +13,10 @@
 #include "Settings.h"
 #include "SettingsWindow.h"
 
-class PowerCodeApp : public BApplication {
+class PowerAgentApp : public BApplication {
 public:
-    PowerCodeApp()
-        : BApplication("application/x-vnd.idumych-PowerCode"), fBackend(nullptr) {}
+    PowerAgentApp()
+        : BApplication("application/x-vnd.idumych-PowerAgent"), fBackend(nullptr) {}
 
     virtual void ReadyToRun()
     {
@@ -69,12 +69,12 @@ public:
 
     virtual void AboutRequested()
     {
-        BAlert* alert = new BAlert("About PowerCode",
-            "PowerCode 0.1.0\n\n"
+        BAlert* alert = new BAlert("About PowerAgent",
+            "PowerAgent 0.1.0\n\n"
             "A native window for OpenCode, the open-source coding agent.\n"
             "It runs OpenCode's own server and shows its sessions.\n\n"
             "Not affiliated with or endorsed by the OpenCode project.\n\n"
-            "© 2026 the PowerCode contributors. MIT licence.",
+            "© 2026 the PowerAgent contributors. MIT licence.",
             "OK");
         alert->Go(nullptr);
     }
@@ -106,7 +106,7 @@ private:
 
 int main()
 {
-    PowerCodeApp app;
+    PowerAgentApp app;
     app.Run();
     return 0;
 }

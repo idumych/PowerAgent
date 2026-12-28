@@ -1,14 +1,14 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 //
 // Talks to OpenCode's server so the window never blocks: starts the server
-// (or uses one elsewhere, from the settings or POWERCODE_SERVER and
-// POWERCODE_PASSWORD), runs every
+// (or uses one elsewhere, from the settings or POWERAGENT_SERVER and
+// POWERAGENT_PASSWORD), runs every
 // request on this looper's thread, and forwards the event stream from a
 // thread of its own. Results go back to the window as messages.
 
-#ifndef POWERCODE_BACKEND_H
-#define POWERCODE_BACKEND_H
+#ifndef POWERAGENT_BACKEND_H
+#define POWERAGENT_BACKEND_H
 
 #include <atomic>
 #include <memory>
@@ -53,4 +53,4 @@ private:
     std::atomic<bool> fQuitting;
 };
 
-#endif  // POWERCODE_BACKEND_H
+#endif  // POWERAGENT_BACKEND_H

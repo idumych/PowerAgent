@@ -1,11 +1,11 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 //
 // Settings…: start OpenCode on this computer, or connect to an OpenCode
 // server elsewhere (needed on Renku arm64, which has no Node.js).
 
-#ifndef POWERCODE_SETTINGSWINDOW_H
-#define POWERCODE_SETTINGSWINDOW_H
+#ifndef POWERAGENT_SETTINGSWINDOW_H
+#define POWERAGENT_SETTINGSWINDOW_H
 
 #include <Window.h>
 
@@ -26,4 +26,4 @@ private:
     BTextControl* fPassword;
 };
 
-#endif  // POWERCODE_SETTINGSWINDOW_H
+#endif  // POWERAGENT_SETTINGSWINDOW_H

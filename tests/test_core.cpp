@@ -1,4 +1,4 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 //
 // Tests of the portable core. `test_core DATA_DIR` runs the unit tests against
@@ -106,7 +106,7 @@ static void TestApi(const std::string& data)
     CHECK(!sessions.empty() && sessions[0].id.compare(0, 4, "ses_") == 0
         && sessions[0].directory == "/home/user/proj" && sessions[0].updated > 0);
 
-    // Every recorded event parses, and the ones PowerCode acts on carry what it needs.
+    // Every recorded event parses, and the ones PowerAgent acts on carry what it needs.
     std::ifstream in(data + "/events.txt");
     std::string line, deltas;
     int busy = 0, idle = 0, toolCalled = 0, toolInput = 0, toolEnded = 0, asked = 0, replied = 0,
@@ -159,7 +159,7 @@ static void TestServerHelpers()
     CHECK(RandomPassword().size() == 48);
     CHECK(RandomPassword() != RandomPassword());
     CHECK(!FindInPath("sh").empty());
-    CHECK(FindInPath("no-such-command-powercode").empty());
+    CHECK(FindInPath("no-such-command-poweragent").empty());
 }
 
 // Starts the real server, sends a prompt and reads the reply from the events.

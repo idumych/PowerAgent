@@ -1,4 +1,4 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 
 #include "Backend.h"
@@ -102,11 +102,11 @@ bool Backend::_Check(const std::string& what, const HttpResponse& r)
 void Backend::_Start()
 {
     // The environment wins over the settings (tests use it).
-    const char* env = getenv("POWERCODE_SERVER");
+    const char* env = getenv("POWERAGENT_SERVER");
     if (env != nullptr && *env != 0) {
         fRemote = true;
         fAddress = env;
-        const char* pw = getenv("POWERCODE_PASSWORD");
+        const char* pw = getenv("POWERAGENT_PASSWORD");
         fPassword = pw != nullptr ? pw : "";
     }
     bool external = fRemote;
@@ -120,7 +120,7 @@ void Backend::_Start()
         password = fPassword;
         _Status(("Connecting to OpenCode at " + fAddress + "…").c_str());
     } else {
-        const char* command = getenv("POWERCODE_OPENCODE");
+        const char* command = getenv("POWERAGENT_OPENCODE");
         std::string error;
         _Status("Starting OpenCode…");
         if (!fServer.Start(command != nullptr ? command : "opencode", fLogPath, &error)) {

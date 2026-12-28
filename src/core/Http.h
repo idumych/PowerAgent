@@ -1,12 +1,12 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 //
 // A plain HTTP/1.1 client for OpenCode's local server: one connection per
 // request, Basic auth, Content-Length or chunked bodies, and a streaming GET
 // for server-sent events.
 
-#ifndef POWERCODE_HTTP_H
-#define POWERCODE_HTTP_H
+#ifndef POWERAGENT_HTTP_H
+#define POWERAGENT_HTTP_H
 
 #include <atomic>
 #include <functional>
@@ -75,4 +75,4 @@ private:
 
 }  // namespace pc
 
-#endif  // POWERCODE_HTTP_H
+#endif  // POWERAGENT_HTTP_H

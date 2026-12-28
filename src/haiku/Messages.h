@@ -1,10 +1,10 @@
-// Copyright 2026, the PowerCode contributors
+// Copyright 2026, the PowerAgent contributors
 // SPDX-License-Identifier: MIT
 //
 // Messages between the window and the backend looper.
 
-#ifndef POWERCODE_MESSAGES_H
-#define POWERCODE_MESSAGES_H
+#ifndef POWERAGENT_MESSAGES_H
+#define POWERAGENT_MESSAGES_H
 
 #include <SupportDefs.h>
 
@@ -42,4 +42,4 @@ enum {
     kPermissionAnswer = 'pans',
 };
 
-#endif  // POWERCODE_MESSAGES_H
+#endif  // POWERAGENT_MESSAGES_H

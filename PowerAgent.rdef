@@ -1,4 +1,4 @@
-resource app_signature "application/x-vnd.idumych-PowerCode";
+resource app_signature "application/x-vnd.idumych-PowerAgent";
 
 resource app_flags B_SINGLE_LAUNCH;
 
@@ -8,8 +8,8 @@ resource app_version {
 	minor = 0,
 	variety = B_APPV_DEVELOPMENT,
 	internal = 0,
-	short_info = "PowerCode",
-	long_info = "PowerCode 0.1.0 ©2026 the PowerCode contributors"
+	short_info = "PowerAgent",
+	long_info = "PowerAgent 0.1.0 ©2026 the PowerAgent contributors"
 };
 
 resource file_types message {
