@@ -138,7 +138,8 @@ void Backend::_Start()
     HttpResponse r;
     for (int i = 0; i < 360 && !fQuitting; i++) {
         r = fHttp->Request("GET", "/api/location");
-        if (r.status != 0)
+        // OpenCode answers 503 "service_starting" for a few seconds while it loads.
+        if (r.status != 0 && r.status != 503)
             break;
         if (!external && !fServer.Running()) {
             std::string text = "OpenCode's server stopped.\n\n" + LastLines(fLogPath, 8);
