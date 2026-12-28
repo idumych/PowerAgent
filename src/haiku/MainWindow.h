@@ -25,7 +25,6 @@ public:
     MainWindow(BRect frame, const std::string& folder);
     virtual ~MainWindow();
 
-    void SetBackend(const BMessenger& backend) { fBackend = backend; }
     virtual void MessageReceived(BMessage* message);
     virtual bool QuitRequested();
 
@@ -56,9 +55,13 @@ private:
     BStringView* fFolderView;
     BStringView* fStatusView;
     BMenuItem* fDeleteItem;
+    BMenuItem* fFolderItem;
+    BMenuItem* fStopItem;
     BFilePanel* fFolderPanel;
 
     bool fReady;
+    bool fRemote;                 // the server is on another computer
+    std::string fLocalFolder;     // fFolder while the server is local
     std::string fFolder;          // where new sessions work
     std::string fSession;         // the session shown, "" for a new one
     std::vector<std::string> fSessionIDs;

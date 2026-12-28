@@ -39,11 +39,15 @@ std::string Field(BMessage* message, const char* name)
 
 }  // namespace
 
-Backend::Backend(const BMessenger& window, const std::string& logPath)
+Backend::Backend(const BMessenger& window, const std::string& logPath, bool remote,
+    const std::string& address, const std::string& password)
     :
     BLooper("backend"),
     fWindow(window),
     fLogPath(logPath),
+    fRemote(remote),
+    fAddress(address),
+    fPassword(password),
     fQuitting(false)
 {
     PostMessage(kStart);
@@ -97,23 +101,31 @@ bool Backend::_Check(const std::string& what, const HttpResponse& r)
 
 void Backend::_Start()
 {
-    const char* external = getenv("POWERCODE_SERVER");
+    // The environment wins over the settings (tests use it).
+    const char* env = getenv("POWERCODE_SERVER");
+    if (env != nullptr && *env != 0) {
+        fRemote = true;
+        fAddress = env;
+        const char* pw = getenv("POWERCODE_PASSWORD");
+        fPassword = pw != nullptr ? pw : "";
+    }
+    bool external = fRemote;
     std::string host = "127.0.0.1";
     int port;
     std::string password;
-    if (external != nullptr && *external != 0) {
-        std::string hostPort = external;
-        size_t colon = hostPort.rfind(':');
-        host = hostPort.substr(0, colon);
-        port = colon == std::string::npos ? 4096 : atoi(hostPort.c_str() + colon + 1);
-        const char* pw = getenv("POWERCODE_PASSWORD");
-        password = pw != nullptr ? pw : "";
-        _Status("Connecting to OpenCode…");
+    if (external) {
+        size_t colon = fAddress.rfind(':');
+        host = fAddress.substr(0, colon);
+        port = colon == std::string::npos ? 4096 : atoi(fAddress.c_str() + colon + 1);
+        password = fPassword;
+        _Status(("Connecting to OpenCode at " + fAddress + "…").c_str());
     } else {
         const char* command = getenv("POWERCODE_OPENCODE");
         std::string error;
         _Status("Starting OpenCode…");
         if (!fServer.Start(command != nullptr ? command : "opencode", fLogPath, &error)) {
+            error += "\n\nInstall OpenCode from https://opencode.ai, or connect to an "
+                "OpenCode server on another computer in Settings….";
             _Status(error.c_str(), false, true);
             return;
         }
@@ -128,7 +140,7 @@ void Backend::_Start()
         r = fHttp->Request("GET", "/api/location");
         if (r.status != 0)
             break;
-        if (external == nullptr && !fServer.Running()) {
+        if (!external && !fServer.Running()) {
             std::string text = "OpenCode's server stopped.\n\n" + LastLines(fLogPath, 8);
             _Status(text.c_str(), false, true);
             return;
@@ -143,7 +155,12 @@ void Backend::_Start()
         return;
     }
     fEvents = std::thread(&Backend::_EventLoop, this);
-    _Status("Ready", true);
+    BMessage ready(kServerStatus);
+    ready.AddString("text", "Ready");
+    ready.AddBool("ready", true);
+    ready.AddBool("remote", external);
+    ready.AddString("folder", Json::Parse(r.body)["directory"].Str().c_str());
+    fWindow.SendMessage(&ready);
     _LoadSessions();
 }
 

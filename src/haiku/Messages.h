@@ -18,13 +18,19 @@ enum {
     kDeleteSession = 'dses',    // "session"
 
     // backend -> window
-    kServerStatus = 'srvs',     // "text", "ready" (bool), "failed" (bool)
+    kServerStatus = 'srvs',     // "text", "ready" (bool), "failed" (bool); when first
+                                // ready also "remote" (bool) and the server's "folder"
     kSessionsLoaded = 'sesl',   // "id", "title", "folder" (one each per session, newest first)
     kMessagesLoaded = 'msgl',   // "session", "kind" (int32), "text", "detail", "message", "tool"
     kSessionCreated = 'sesc',   // "session"
     kServerEvent = 'sevt',      // "data": one event's JSON
     kRequestFailed = 'rfai',    // "text"
     kPermissionsLoaded = 'perl', // "session", "request", "action", "resources" (one each)
+
+    // settings
+    kOpenSettings = 'oset',     // to the application
+    kSettingsChanged = 'schg',  // to the application: "remote", "address", "password"
+    kSetBackend = 'sbck',       // to the window: "backend" (BMessenger)
 
     // window internal
     kNewSession = 'nses',

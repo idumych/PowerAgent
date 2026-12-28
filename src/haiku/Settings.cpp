@@ -34,6 +34,11 @@ void Settings::Load()
     const char* f;
     if (m.FindString("folder", &f) == B_OK && BEntry(f).IsDirectory())
         folder = f;
+    remote = m.GetBool("remote", false);
+    if (m.FindString("address", &f) == B_OK && *f != 0)
+        address = f;
+    if (m.FindString("password", &f) == B_OK)
+        password = f;
 }
 
 void Settings::Save() const
@@ -41,7 +46,13 @@ void Settings::Save() const
     BMessage m;
     m.AddRect("frame", frame);
     m.AddString("folder", folder.c_str());
+    m.AddBool("remote", remote);
+    m.AddString("address", address.c_str());
+    m.AddString("password", password.c_str());
+    // It may hold a server password: only for this user.
     BFile file((Directory() + "/settings").c_str(), B_WRITE_ONLY | B_CREATE_FILE | B_ERASE_FILE);
-    if (file.InitCheck() == B_OK)
+    if (file.InitCheck() == B_OK) {
+        file.SetPermissions(0600);
         m.Flatten(&file);
+    }
 }

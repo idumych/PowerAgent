@@ -64,11 +64,15 @@ MainWindow::MainWindow(BRect frame, const std::string& folder)
     BWindow(frame, "PowerCode", B_TITLED_WINDOW, B_AUTO_UPDATE_SIZE_LIMITS),
     fFolderPanel(nullptr),
     fReady(false),
+    fRemote(false),
+    fLocalFolder(folder),
     fFolder(folder)
 {
     BMenuBar* menuBar = new BMenuBar("menu");
     BMenu* app = new BMenu("PowerCode");
     app->AddItem(new BMenuItem("About PowerCode", new BMessage(B_ABOUT_REQUESTED)));
+    app->AddSeparatorItem();
+    app->AddItem(new BMenuItem("Settings…", new BMessage(kOpenSettings), ','));
     app->AddSeparatorItem();
     app->AddItem(new BMenuItem("Quit", new BMessage(B_QUIT_REQUESTED), 'Q'));
     app->SetTargetForItems(be_app);
@@ -76,9 +80,11 @@ MainWindow::MainWindow(BRect frame, const std::string& folder)
 
     BMenu* session = new BMenu("Session");
     session->AddItem(new BMenuItem("New session", new BMessage(kNewSession), 'N'));
-    session->AddItem(new BMenuItem("Choose folder…", new BMessage(kOpenFolder), 'O'));
+    fFolderItem = new BMenuItem("Choose folder…", new BMessage(kOpenFolder), 'O');
+    session->AddItem(fFolderItem);
     session->AddSeparatorItem();
-    session->AddItem(new BMenuItem("Stop the agent", new BMessage(kStop)));
+    fStopItem = new BMenuItem("Stop the agent", new BMessage(kStop));
+    session->AddItem(fStopItem);
     fDeleteItem = new BMenuItem("Delete session…", new BMessage(kDeleteSession));
     session->AddItem(fDeleteItem);
     menuBar->AddItem(session);
@@ -174,8 +180,9 @@ bool MainWindow::QuitRequested()
 void MainWindow::_SaveSettings()
 {
     Settings settings;
+    settings.Load();
     settings.frame = Frame();
-    settings.folder = fFolder;
+    settings.folder = fLocalFolder;
     settings.Save();
 }
 
@@ -184,7 +191,10 @@ void MainWindow::_UpdateControls()
     bool busy = fBusy.count(fSession) > 0;
     fSendButton->SetEnabled(fReady);
     fStopButton->SetEnabled(fReady && busy);
+    fStopItem->SetEnabled(fReady && busy);
     fDeleteItem->SetEnabled(fReady && !fSession.empty());
+    // A file panel only shows this computer's folders.
+    fFolderItem->SetEnabled(!fRemote);
 }
 
 void MainWindow::_ShowFolder()
@@ -316,6 +326,12 @@ void MainWindow::_ServerStatus(BMessage* message)
         BAlert* alert = new BAlert("PowerCode", text.c_str(), "OK", nullptr, nullptr,
             B_WIDTH_AS_USUAL, B_STOP_ALERT);
         alert->Go(nullptr);
+    }
+    if (message->HasBool("remote")) {
+        fRemote = message->GetBool("remote", false);
+        // New sessions on another computer work in the server's folder.
+        fFolder = fRemote ? Get(message, "folder") : fLocalFolder;
+        _ShowFolder();
     }
     if (fReady && !wasReady && !fSession.empty())
         _SelectSession(fSession);
@@ -509,6 +525,16 @@ void MainWindow::MessageReceived(BMessage* message)
         case kSessionsLoaded:
             _SessionsLoaded(message);
             break;
+        case kSetBackend:
+            message->FindMessenger("backend", &fBackend);
+            fReady = false;
+            fBusy.clear();
+            fAsked.clear();
+            fSessionList->RemoveItems(0, fSessionList->CountItems());
+            fSessionIDs.clear();
+            fSessionFolders.clear();
+            _SelectSession("");
+            break;
         case kMessagesLoaded:
             _MessagesLoaded(message);
             break;
@@ -560,7 +586,7 @@ void MainWindow::MessageReceived(BMessage* message)
             entry_ref ref;
             BPath path;
             if (message->FindRef("refs", &ref) == B_OK && path.SetTo(&ref) == B_OK) {
-                fFolder = path.Path();
+                fFolder = fLocalFolder = path.Path();
                 fSessionList->DeselectAll();
                 _SelectSession("");
                 _SaveSettings();

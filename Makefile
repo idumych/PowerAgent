@@ -26,7 +26,7 @@ COSMOE_ROOT ?= /usr
 # All .cpp files, with their directories. Header dirs go in INCLUDES.
 CORE     := src/core/Api.cpp src/core/Http.cpp src/core/Json.cpp src/core/Server.cpp
 SRCS     := $(CORE) src/haiku/Backend.cpp src/haiku/MainWindow.cpp src/haiku/PowerCodeApp.cpp \
-            src/haiku/Settings.cpp
+            src/haiku/Settings.cpp src/haiku/SettingsWindow.cpp
 INCLUDES := src/core src/haiku
 # Libraries beyond the BeAPI (same on every platform), e.g. -lsqlite3 -lcrypto.
 # An app that uses B_TRANSLATE needs -llocalestub (Haiku and Hokku both ship it).

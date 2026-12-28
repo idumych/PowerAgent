@@ -9,7 +9,9 @@
 
 #include "Backend.h"
 #include "MainWindow.h"
+#include "Messages.h"
 #include "Settings.h"
+#include "SettingsWindow.h"
 
 class PowerCodeApp : public BApplication {
 public:
@@ -28,20 +30,40 @@ public:
         if (!screen.Contains(frame.LeftTop()) || !screen.Contains(frame.RightBottom()))
             frame.OffsetTo(std::max(10.0f, (screen.Width() - frame.Width()) / 2),
                 std::max(30.0f, (screen.Height() - frame.Height()) / 2));
-        MainWindow* window = new MainWindow(frame, settings.folder);
-        fBackend = new Backend(BMessenger(window), Settings::Directory() + "/server.log");
-        fBackend->Run();
-        window->SetBackend(BMessenger(fBackend));
-        window->Show();
+        fWindow = new MainWindow(frame, settings.folder);
+        _StartBackend(settings);
+        fWindow->Show();
+    }
+
+    virtual void MessageReceived(BMessage* message)
+    {
+        switch (message->what) {
+            case kOpenSettings: {
+                Settings settings;
+                settings.Load();
+                (new SettingsWindow(fWindow, settings.remote, settings.address.c_str(),
+                    settings.password.c_str()))->Show();
+                break;
+            }
+            case kSettingsChanged: {
+                Settings settings;
+                settings.Load();
+                settings.remote = message->GetBool("remote", false);
+                settings.address = message->GetString("address", "");
+                settings.password = message->GetString("password", "");
+                settings.Save();
+                _StopBackend();
+                _StartBackend(settings);
+                break;
+            }
+            default:
+                BApplication::MessageReceived(message);
+        }
     }
 
     virtual bool QuitRequested()
     {
-        if (fBackend != nullptr && fBackend->Lock()) {
-            fBackend->Shutdown();
-            fBackend->Quit();
-            fBackend = nullptr;
-        }
+        _StopBackend();
         return BApplication::QuitRequested();
     }
 
@@ -58,6 +80,27 @@ public:
     }
 
 private:
+    void _StartBackend(const Settings& settings)
+    {
+        fBackend = new Backend(BMessenger(fWindow), Settings::Directory() + "/server.log",
+            settings.remote, settings.address, settings.password);
+        // The window must know its new backend before the backend's first message.
+        BMessage m(kSetBackend);
+        m.AddMessenger("backend", BMessenger(fBackend));
+        fWindow->PostMessage(&m);
+        fBackend->Run();
+    }
+
+    void _StopBackend()
+    {
+        if (fBackend != nullptr && fBackend->Lock()) {
+            fBackend->Shutdown();
+            fBackend->Quit();
+        }
+        fBackend = nullptr;
+    }
+
+    MainWindow* fWindow = nullptr;
     Backend* fBackend;
 };
 

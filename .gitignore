@@ -10,3 +10,5 @@ dist/
 .vos-sdk/
 docs/screenshots/dev-*
 __pycache__/
+server/.build/
+server/dist/

@@ -2,7 +2,8 @@
 // SPDX-License-Identifier: MIT
 //
 // Talks to OpenCode's server so the window never blocks: starts the server
-// (or uses the one POWERCODE_SERVER and POWERCODE_PASSWORD name), runs every
+// (or uses one elsewhere, from the settings or POWERCODE_SERVER and
+// POWERCODE_PASSWORD), runs every
 // request on this looper's thread, and forwards the event stream from a
 // thread of its own. Results go back to the window as messages.
 
@@ -22,7 +23,10 @@
 
 class Backend : public BLooper {
 public:
-    Backend(const BMessenger& window, const std::string& logPath);
+    // remote: use the server at address ("host:port") with password instead
+    // of starting one.
+    Backend(const BMessenger& window, const std::string& logPath, bool remote,
+        const std::string& address, const std::string& password);
     virtual ~Backend();
 
     virtual void MessageReceived(BMessage* message);
@@ -40,6 +44,9 @@ private:
 
     BMessenger fWindow;
     std::string fLogPath;
+    bool fRemote;
+    std::string fAddress;
+    std::string fPassword;
     pc::ServerProcess fServer;
     std::unique_ptr<pc::HttpClient> fHttp;
     std::thread fEvents;
