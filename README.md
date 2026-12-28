@@ -20,6 +20,8 @@ permission, PowerAgent asks you in an alert.
 > On VitruvianOS and Linux, also install OpenCode from https://opencode.ai. On Renku arm64,
 > connect to an OpenCode server on another computer (Settings…). [Status](#status) says what
 > has been tested.
+>
+> On Renku OS, PowerAgent is also in [Spritz Depot](https://spritzdepot.desktoponfire.com/app/io.github.idumych.poweragent), which installs it and follows new releases.
 
 ## Where it comes from
 
