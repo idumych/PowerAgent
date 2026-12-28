@@ -111,39 +111,76 @@ def rect(left, top, right, bottom):
     return [(left, top), (right, top), (right, bottom), (left, bottom)]
 
 
-def build():
-    """PowerAgent: white code brackets and an orange bolt on a dark tile."""
-    styles = [
-        solid(20, 28, 44),                                  # 0 tile outline
-        vertical_gradient((70, 92, 132, 255),
-                          (32, 44, 70, 255), 6, 58),        # 1 tile
-        solid(255, 255, 255, 60),                           # 2 highlight
-        solid(14, 20, 32),                                  # 3 bracket outline
-        solid(240, 244, 250),                               # 4 brackets
-        solid(120, 52, 0),                                  # 5 bolt outline
-        solid(255, 170, 40),                                # 6 bolt
-    ]
-    left = [(24, 19), (11, 32), (24, 45), (28.5, 40.5), (20.5, 32), (28.5, 23.5)]
-    right = [(64 - x, y) for x, y in reversed(left)]
-    bolt = [(36, 12), (26, 35), (32, 35), (28, 52), (40, 27), (34, 27), (38.5, 12)]
+def ellipse(cx, cy, rx, ry, steps=28, start=0.0, stop=360.0):
+    """Points on an ellipse (or an arc of one, from start to stop degrees)."""
+    pts = []
+    for i in range(steps + 1 if stop - start < 360 else steps):
+        a = math.radians(start + (stop - start) * i / steps)
+        pts.append((cx + rx * math.cos(a), cy + ry * math.sin(a)))
+    return pts
 
-    def grow(points, by):
-        cx = sum(x for x, _ in points) / len(points)
-        cy = sum(y for _, y in points) / len(points)
-        out = []
-        for x, y in points:
-            dx, dy = x - cx, y - cy
-            d = math.hypot(dx, dy) or 1
-            out.append((x + dx / d * by, y + dy / d * by))
-        return out
+
+def grow(points, by):
+    """The same outline, pushed out from its centre: the dark BeOS-style border."""
+    cx = sum(x for x, _ in points) / len(points)
+    cy = sum(y for _, y in points) / len(points)
+    out = []
+    for x, y in points:
+        dx, dy = x - cx, y - cy
+        d = math.hypot(dx, dy) or 1
+        out.append((x + dx / d * by, y + dy / d * by))
+    return out
+
+
+def build():
+    """PowerAgent: a person in a black suit, white shirt, tie and dark sunglasses,
+    drawn like a classic BeOS icon (dark outlines, gradients)."""
+    styles = [
+        solid(16, 16, 20),                                  # 0 outline
+        vertical_gradient((70, 72, 80, 255),
+                          (14, 14, 18, 255), 38, 62),       # 1 suit
+        solid(250, 250, 250),                               # 2 shirt
+        solid(30, 30, 36),                                  # 3 tie, lapel shade
+        vertical_gradient((255, 222, 190, 255),
+                          (214, 160, 120, 255), 10, 40),    # 4 skin
+        solid(40, 30, 24),                                  # 5 hair
+        solid(8, 8, 10),                                    # 6 glasses
+        solid(150, 170, 200, 200),                          # 7 lens shine
+        solid(120, 80, 60),                                 # 8 mouth
+        solid(60, 60, 66),                                  # 9 earpiece wire
+    ]
+    suit = [(8, 61), (11, 46), (19, 40.5), (45, 40.5), (53, 46), (56, 61)]
+    shirt = [(25.5, 40.5), (38.5, 40.5), (32, 56)]
+    tie = [(30.6, 42), (33.4, 42), (34.6, 52.5), (32, 56), (29.4, 52.5)]
+    left_lapel = [(19, 40.5), (25.5, 40.5), (32, 56), (24, 47)]
+    right_lapel = [(64 - x, y) for x, y in reversed(left_lapel)]
+    neck = [(27, 32), (37, 32), (37.5, 41.5), (26.5, 41.5)]
+    head = ellipse(32, 23, 10.5, 12.5)
+    hair = ellipse(32, 22.5, 11, 12.5, 16, 180, 360) + [(43, 18), (21, 18)]
+    ear_l = ellipse(21.4, 24.5, 2.2, 3.2, 12)
+    ear_r = ellipse(42.6, 24.5, 2.2, 3.2, 12)
+    lens_l = rounded_rect(22.2, 20.5, 30.6, 26.2, 1.6)
+    lens_r = rounded_rect(33.4, 20.5, 41.8, 26.2, 1.6)
+    bridge = rect(30, 21.4, 34, 22.8)
+    shine_l = [(23.5, 21.8), (26.5, 21.8), (24.2, 24.6)]
+    shine_r = [(34.7, 21.8), (37.7, 21.8), (35.4, 24.6)]
+    mouth = rect(28.8, 30.2, 35.2, 31.1)
+    wire = [(43.4, 27), (44.4, 27), (42.2, 41), (41.2, 41)]
 
     shapes = [
-        (0, rounded_rect(5, 5, 59, 59, 9)),
-        (1, rounded_rect(6, 6, 58, 58, 8)),
-        (2, rounded_rect(8, 7, 56, 9.5, 1.2, 2)),
-        (3, grow(left, 1.1)), (4, left),
-        (3, grow(right, 1.1)), (4, right),
-        (5, grow(bolt, 1.1)), (6, bolt),
+        (0, grow(suit, 1.2)), (1, suit),
+        (3, left_lapel), (3, right_lapel),
+        (0, grow(shirt, 0.8)), (2, shirt),
+        (3, tie),
+        (0, grow(neck, 1.0)), (4, neck),
+        (0, grow(ear_l, 1.0)), (4, ear_l),
+        (0, grow(ear_r, 1.0)), (4, ear_r),
+        (0, grow(head, 1.2)), (4, head),
+        (5, hair),
+        (6, lens_l), (6, lens_r), (6, bridge),
+        (7, shine_l), (7, shine_r),
+        (8, mouth),
+        (9, wire),
     ]
     return styles, shapes
 
