@@ -14,8 +14,8 @@ bundled one on Renku x86_64, the user's `opencode` elsewhere) does the work end 
   = 18080 and `127.0.0.1` replaced by the host's address as the guest sees it (QEMU:
   `10.0.2.2`; Xvfb: `127.0.0.1`), plus
   `"permissions":[{"action":"shell","resource":"*","effect":"ask"}]` so the permission
-  alert shows. It goes in OpenCode's config folder: Renku `~/config/settings/opencode/`,
-  V\OS and Linux `~/.config/opencode/`. Set `FAKE_API_KEY=test` in the environment PowerAgent
+  alert shows. It goes in OpenCode's config folder: Renku and V\OS `~/config/settings/opencode/` (V\OS's desktop sets
+  `XDG_CONFIG_HOME` there), Linux `~/.config/opencode/`. Set `FAKE_API_KEY=test` in the environment PowerAgent
   is started from.
 - **Renku arm64** has no OpenCode server: run one on the host
   (`OPENCODE_SERVER_PASSWORD=<pw> opencode serve --hostname 127.0.0.1 --port 14097` with the
@@ -26,7 +26,7 @@ bundled one on Renku x86_64, the user's `opencode` elsewhere) does the work end 
 ## Fresh state
 
 Delete before launch: Renku `~/config/settings/PowerAgent`, `~/config/non-packaged/data/opencode`;
-V\OS `~/config/settings/PowerAgent`, `~/.local/share/opencode`; Linux
+V\OS `~/config/settings/PowerAgent`, `~/config/data/opencode`; Linux
 `~/.config/cosmoe/PowerAgent`, `~/.local/share/opencode`.
 
 ## Feature checks

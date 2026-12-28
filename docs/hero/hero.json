@@ -1,0 +1,73 @@
+{
+  "name": "PowerAgent",
+  "style": "beos",
+  "title": [
+    "A coding agent,",
+    "the BeOS way."
+  ],
+  "subtitle": [
+    "A native window for OpenCode: replies stream in,",
+    "commands ask before they run."
+  ],
+  "chips": [
+    [
+      "Renku OS",
+      "x86_64 · arm64"
+    ],
+    [
+      "VitruvianOS",
+      "amd64 · arm64"
+    ],
+    [
+      "Linux",
+      "AppImage"
+    ],
+    [
+      "OpenCode",
+      "server"
+    ]
+  ],
+  "footer": "C++ on the BeAPI  ·  OpenCode 2.6.7  ·  MIT",
+  "cards": [
+    {
+      "path": "../screenshots/renku-arm64-settings.png",
+      "caption": "Settings · Renku OS arm64",
+      "crop": [
+        0,
+        0,
+        638,
+        247
+      ]
+    },
+    {
+      "path": "../screenshots/vos-chat.png",
+      "caption": "Chat · VitruvianOS",
+      "crop": [
+        0,
+        26,
+        640,
+        360
+      ]
+    },
+    {
+      "path": "../screenshots/renku-chat.png",
+      "caption": "Shell command · Renku OS",
+      "crop": [
+        0,
+        26,
+        640,
+        360
+      ]
+    },
+    {
+      "path": "../screenshots/renku-permission.png",
+      "caption": "Permission · Renku OS",
+      "crop": [
+        0,
+        0,
+        470,
+        200
+      ]
+    }
+  ]
+}

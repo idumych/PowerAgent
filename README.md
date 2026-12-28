@@ -1,5 +1,7 @@
 # PowerAgent
 
+![PowerAgent: a native window for OpenCode on Renku OS, VitruvianOS and Linux](docs/hero.png)
+
 **A native window for [OpenCode](https://opencode.ai), the open-source coding agent**, on
 [Renku OS](https://github.com/RenkuOS/Source) (a fork of Haiku), on
 [VitruvianOS](https://v-os.dev) (V\OS), a BeOS-like OS based on Linux, and on Linux
@@ -10,8 +12,14 @@ the way OpenCode's own clients do: you pick a folder, write what you want done, 
 the agent's reply stream in, with every command and file it touches. When the agent needs
 permission, PowerAgent asks you in an alert.
 
-> **Not released yet.** The first release will have packages for Renku OS (x86_64, arm64),
-> VitruvianOS (amd64, arm64) and Linux (x86_64, aarch64). [Status](#status) says what works.
+> **[Download PowerAgent 0.1.0](https://github.com/idumych/PowerAgent/releases/tag/v0.1.0)** for
+> Renku OS (x86_64, arm64), VitruvianOS (amd64, arm64) and Linux (x86_64, aarch64).
+> Renku: `pkgman install ./poweragent-0.1.0-1-x86_64.hpkg` ·
+> VitruvianOS: `sudo apt install ./poweragent_0.1.0-1_amd64.deb` (or `_arm64.deb`) ·
+> Linux: `chmod +x PowerAgent-0.1.0-x86_64.AppImage && ./PowerAgent-0.1.0-x86_64.AppImage`.
+> On VitruvianOS and Linux, also install OpenCode from https://opencode.ai. On Renku arm64,
+> connect to an OpenCode server on another computer (Settings…). [Status](#status) says what
+> has been tested.
 
 ## Where it comes from
 
@@ -41,16 +49,28 @@ PowerAgent is **not affiliated with or endorsed by the OpenCode project**. It fo
 - PowerAgent uses OpenCode's own settings (models, providers, keys, permissions): set them up
   as OpenCode's documentation says, in `~/config/settings/opencode/opencode.json` on Renku.
 
+## Screenshots
+
+Taken while testing 0.1.0 against a fake model, in QEMU VMs (Renku OS, VitruvianOS) and under
+Xvfb (Linux).
+
+| | |
+|---|---|
+| ![PowerAgent on Renku OS: a reply and a shell command with its output](docs/screenshots/renku-chat.png) | ![PowerAgent on VitruvianOS](docs/screenshots/vos-chat.png) |
+| **Renku OS x86_64**: OpenCode's bundled server, a reply and a shell command | **VitruvianOS amd64**: the same, with the user's `opencode` |
+| ![PowerAgent on Linux](docs/screenshots/linux-chat.png) | ![Settings: connect to an OpenCode server](docs/screenshots/renku-arm64-settings.png) |
+| **Linux x86_64** (X11, through Hokku) | **Renku OS arm64**: Settings, connecting to a server on another computer |
+
 ## Status
 
 | Part | State |
 |---|---|
 | Portable core (`src/core/`) | 173 unit tests pass on the host (`make test`); `make live-test` also drives a real `opencode serve` |
 | OpenCode's server on Renku x86_64 | Works on hrev60072+4281 with Node.js 24.21: sessions, streamed replies, shell commands, permissions |
-| The window on Renku x86_64 | Works: chat, tool calls, permission alerts, Stop, Settings… with a remote server |
-| `.hpkg` packages | The arm64 package cross-builds; packages not yet tested |
-| `.deb` packages for VitruvianOS | Not yet built |
-| AppImage for Linux | Not yet built |
+| The window | Tested on every platform below: a reply, a shell command after "Allow once", quitting stops the server |
+| `.hpkg` packages | Renku x86_64 tested; Renku arm64 tested on emulated arm64, as a client of a server on another computer |
+| `.deb` packages for VitruvianOS | amd64 tested; arm64 tested on emulated arm64 |
+| AppImage for Linux | x86_64 tested under X11 (Xvfb), started under Wayland in CI; aarch64 only started (X11, Wayland) in CI |
 
 **Known limits:**
 - Renku OS needs a build from 16 December 2026 or later: older ones crash Node.js
@@ -64,10 +84,10 @@ PowerAgent is **not affiliated with or endorsed by the OpenCode project**. It fo
 
 | Platform | State |
 |---|---|
-| Renku OS x86_64 | Works (in a QEMU VM); the package is still to be tested |
-| Renku OS arm64 | Client only (no Node.js); not yet tested |
-| VitruvianOS 0.7, amd64 and arm64 | Not yet built; uses the `opencode` you install from opencode.ai |
-| Linux (through Hokku), x86_64 and aarch64 | Not yet built; uses the `opencode` you install from opencode.ai |
+| Renku OS x86_64 | Tested (QEMU VM, hrev60072+4281); includes OpenCode's server |
+| Renku OS arm64 | Client only (no Node.js); tested on emulated arm64 |
+| VitruvianOS 0.7, amd64 and arm64 | Tested (arm64 emulated); uses the `opencode` you install from opencode.ai |
+| Linux (through Hokku), x86_64 and aarch64 | x86_64 tested; aarch64 only started in CI; uses the `opencode` you install from opencode.ai |
 
 ## Using it
 

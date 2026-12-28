@@ -125,7 +125,7 @@ void Backend::_Start()
         _Status("Starting OpenCode…");
         if (!fServer.Start(command != nullptr ? command : "opencode", fLogPath, &error)) {
             error += "\n\nInstall OpenCode from https://opencode.ai, or connect to an "
-                "OpenCode server on another computer in Settings….";
+                "OpenCode server on another computer in Settings.";
             _Status(error.c_str(), false, true);
             return;
         }
